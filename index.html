@@ -2,11 +2,16 @@
 <html lang="id">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kenal Lebih</title>
+  <title>Kenal Lebih — WebAR</title>
   <!-- A-Frame 1.4.2 & MindAR 1.2.5 -->
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
     #debug-box {
       position: fixed;
       top: 10px;
@@ -23,63 +28,14 @@
     }
   </style>
 </head>
-<body style="margin: 0; overflow: hidden;">
+<body>
 
-  <!-- Kotak status sementara untuk cek kondisi AR di HP -->
-  <div id="debug-box">Status: Menyiapkan mesin AR...</div>
+  <!-- Kotak status -->
+  <div id="debug-box">Status: Menyiapkan profil AR...</div>
 
-  <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind;"
-    color-space="sRGB"
-    renderer="colorManagement: true"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false">
+  <!-- Wadah scene AR dinamis -->
+  <div id="ar-container"></div>
 
-    <!-- Preload Aset 2D -->
-    <a-assets timeout="5000">
-      <img id="img-ig" src="./IG1.jpg" />
-      <img id="img-linkedin" src="./LinkedIn.webp" />
-    </a-assets>
-
-    <!-- Kamera dengan Raycaster -->
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false"
-      cursor="fuse: false; rayOrigin: mouse;"
-      raycaster="far: 10000; objects: .clickable">
-    </a-camera>
-
-    <!-- Konten AR -->
-    <a-entity mindar-image-target="targetIndex: 0">
-      <!-- Tombol Instagram -->
-      <a-image
-        id="btn-ig"
-        class="clickable"
-        src="#img-ig"
-        position="-0.25 0 0.05"
-        width="0.35"
-        height="0.35"
-        material="shader: flat"
-        animation__click="property: scale; to: 1.15 1.15 1.15; dur: 150; dir: alternate; loop: 1; startEvents: click">
-      </a-image>
-
-      <!-- Tombol LinkedIn -->
-      <a-image
-        id="btn-Linkedin"
-        class="clickable"
-        src="#img-linkedin"
-        position="0.25 0 0.05"
-        width="0.35"
-        height="0.35"
-        material="shader: flat"
-        animation__click="property: scale; to: 1.15 1.15 1.15; dur: 150; dir: alternate; loop: 1; startEvents: click">
-      </a-image>
-    </a-entity>
-
-  </a-scene>
-
-  <!-- Panggil file JavaScript terpisah -->
   <script src="./script.js"></script>
-
 </body>
 </html>
